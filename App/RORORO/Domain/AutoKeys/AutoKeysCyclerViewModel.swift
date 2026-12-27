@@ -240,7 +240,6 @@ public final class AutoKeysCyclerViewModel {
     /// kill key when the cycler is stopped → start the cycler so the
     /// user doesn't have to come back to RORORO's toolbar to play.
     private func handleSafetyEvent(_ event: EngagementEvent) async {
-        NSLog("[RORORO] safety: view-model received \(event)")
         // Engagement (mouse / non-kill keypress) → fire a one-shot
         // notification so the user knows the cycler paused. Cycler's
         // own subscription handles the actual state transition.

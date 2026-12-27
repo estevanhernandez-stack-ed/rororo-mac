@@ -140,9 +140,8 @@ public actor AutoKeysSafetyMonitor {
             broadcast(.userEngaged)
 
         case .keyDown(let keyCode):
-            // Diagnostic log — useful to confirm whether the kill combo
-            // is even being seen + why a near-miss didn't match.
-            NSLog("[RORORO] safety: keyDown code=\(keyCode) mods=\(event.modifiers) — kill expects code=\(config.killKey.keyCode) mods=\(config.killKey.modifiers)")
+            // Never log the key here. This tap sees every key typed in
+            // every app, so logging it writes down what the user types.
             // Exclude the kill key from broadcasting `.userEngaged`.
             // The kill key is the user's INTENTIONAL control gesture
             // (start/pause/resume); treating it as engagement caused a
